@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme Colors */
+  --light-background: #FFFFFF;
+  --light-foreground: #111111;
+  --light-primary-red: #FF3131;
+  --light-secondary-yellow: #FFC107;
+  --light-button-hover: #e60000;
+  --light-gray-300: #6b7280;
+  --light-gray-400: #9ca3af;
+  --light-gray-800: #1f2937;
+  --light-gray-900: #111827;
+  
+  /* Dark Theme Colors (Current) */
+  --dark-background: #000000;
+  --dark-foreground: #FFFFFF;
+  --dark-primary-yellow: #ffc107;
+  --dark-primary-red: #dc3545;
+  --dark-accent-orange: #ff5722;
+  --dark-gray-300: #d1d5db;
+  --dark-gray-400: #9ca3af;
+  --dark-gray-800: #1f2937;
+  --dark-gray-900: #111827;
+  
+  /* Default to dark theme */
+  --background: var(--dark-background);
+  --foreground: var(--dark-foreground);
+  --primary-yellow: var(--dark-primary-yellow);
+  --primary-red: var(--dark-primary-red);
+  --accent-orange: var(--dark-accent-orange);
+  --gray-300: var(--dark-gray-300);
+  --gray-400: var(--dark-gray-400);
+  --gray-800: var(--dark-gray-800);
+  --gray-900: var(--dark-gray-900);
+}
+
+/* Light theme class */
+[data-theme="light"] {
+  --background: var(--light-background);
+  --foreground: var(--light-foreground);
+  --primary-yellow: var(--light-secondary-yellow);
+  --primary-red: var(--light-primary-red);
+  --accent-orange: var(--light-button-hover);
+  --gray-300: var(--light-gray-300);
+  --gray-400: var(--light-gray-400);
+  --gray-800: var(--light-gray-800);
+  --gray-900: var(--light-gray-900);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+  }
+  
+  .card {
+    @apply bg-gray-900 border border-gray-800 rounded-xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent;
+  }
+  
+  .floating {
+    animation: floating 3s ease-in-out infinite;
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+  
+  /* Light theme specific styles */
+  [data-theme="light"] .card {
+    @apply bg-white border border-gray-200 shadow-lg hover:shadow-xl;
+  }
+  
+  [data-theme="light"] .gradient-text {
+    @apply bg-gradient-to-r from-red-500 via-red-600 to-yellow-500 bg-clip-text text-transparent;
+  }
+  
+  [data-theme="light"] .btn-primary {
+    @apply bg-yellow-500 hover:bg-yellow-600 text-black;
+  }
+  
+  [data-theme="light"] .btn-secondary {
+    @apply bg-red-500 hover:bg-red-600 text-white;
+  }
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  from { box-shadow: 0 0 20px rgba(255, 193, 7, 0.5); }
+  to { box-shadow: 0 0 30px rgba(255, 193, 7, 0.8); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-yellow);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-orange);
+}
+
+/* WhatsApp button styles */
+.whatsapp-btn {
+  @apply fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110;
+}
+
+/* Free delivery sticker */
+.free-delivery-sticker {
+  @apply fixed top-6 right-6 z-40 bg-gradient-to-r from-red-500 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg animate-pulse;
+}
+
+/* Responsive text sizes */
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+}
+
+@media (min-width: 641px) {
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 4rem;
+  }
+}
+
+/* 3D Flip Animation Styles */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+} 
